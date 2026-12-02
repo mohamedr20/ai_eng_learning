@@ -66,5 +66,63 @@ def show_remaining_pizza_slices() -> None:
         return
     print(f"You have this many pizza slices left {total_slices}")
 
-show_remaining_pizza_slices()
+# show_remaining_pizza_slices()
 
+# 7) Ask the user for their name and their age. Add 1 to their age 
+# and display the output "[Name] next birthday you will be [new age]"
+
+def print_next_birthday_age() -> None:
+    name = input("What is your name? ")
+    age = int(input("What is your age? "))
+    print(f"{name} next birthday you will be {age + 1}")
+
+# print_next_birthday_age()
+
+
+# 8) Ask for the total price of the bill, then ask how many diners there are
+# Divide the total bill by the number of diners and show how much each 
+# person should pay.
+
+def display_diner_payment() -> None:
+    total_bill_price = float(input("What is the total bill price? "))
+    number_of_diners = int(input("How many diners where there? "))
+    single_diner_amount = total_bill_price / number_of_diners
+    print(f"The amount owed by each diner if we split evenly is: ${single_diner_amount:.2f}")
+
+ #display_diner_payment()
+
+ # 9) Write a program that will ask for a number of days and then will show 
+ # how many hours, minutes and seconds are in that number of days
+
+def display_clock_usage_by_day() -> None:
+    number_of_days = int(input("Give me the number of days: "))
+    hours_past = 24 * number_of_days
+    minutes_past = (hours_past) * 60
+    seconds_past = minutes_past * 60
+    print(f"Hours: {hours_past}, Minutes: {minutes_past}, Seconds: {seconds_past}")
+
+#display_clock_usage_by_day()
+
+# 10) There are 2,204 pounds in a kilogram. Ask the user to enter a weight of 
+# kilograms and convert it to pounds.
+
+def convert_kilograms_to_pounds() -> None:
+    kilogram_weight = float(input("Enter in the weight in kg: "))
+    pound_weight = kilogram_weight * 2.204
+    print(f"Kilogram Weight: {kilogram_weight} Lb Weight: {pound_weight:.2f}")
+
+# convert_kilograms_to_pounds()
+
+# 11) Task the user to enter a number over 100 and then enter a number under 10
+# and tell them how many times the smaller number goes into the larger number
+# in a user-friendly format
+
+def prints_how_many_times_number_fits():
+    large_number = int(input("Enter a number larger than 100: "))
+    small_number = int(input("Enter a number smaller than 10: "))
+    if large_number < 100:
+        print("Number has to be larger than 100! ")
+        return
+    print(f"The small number goes into the large number, this many times {large_number / small_number:.2f}")
+
+prints_how_many_times_number_fits()
