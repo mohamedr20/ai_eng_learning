@@ -123,6 +123,7 @@ def prints_how_many_times_number_fits():
     if large_number < 100:
         print("Number has to be larger than 100! ")
         return
-    print(f"The small number goes into the large number, this many times {large_number / small_number:.2f}")
+    print(f"The small number goes into the large number, this many times {large_number // small_number}")
 
-prints_how_many_times_number_fits()
+#prints_how_many_times_number_fits()
+
