@@ -117,7 +117,7 @@ def convert_kilograms_to_pounds() -> None:
 # and tell them how many times the smaller number goes into the larger number
 # in a user-friendly format
 
-def prints_how_many_times_number_fits():
+def prints_how_many_times_number_fits() -> None:
     large_number = int(input("Enter a number larger than 100: "))
     small_number = int(input("Enter a number smaller than 10: "))
     if large_number < 100:
@@ -126,4 +126,30 @@ def prints_how_many_times_number_fits():
     print(f"The small number goes into the large number, this many times {large_number // small_number}")
 
 #prints_how_many_times_number_fits()
+
+### Loop Excercises 
+
+# 35) Ask the user to enter their name and then display the name three times
+def print_name_three_times() -> None: 
+    name = input("What's your name? ")
+    for _ in range(3):
+        print(name)
+
+# print_name_three_times()
+
+# 42) Set a variable called total to 0. Ask the user to enter 5 numbers, and 
+# after each input ask them if they want that number included. If they do, then 
+# add the number to the total. If they do not want it included, don't add it to
+# the total. After they have entered all five numbers, display the total.
+
+def find_total_for_five_numbers() -> None:
+    total = 0
+    for _ in range(5):
+        num = int(input("Enter in the number here: "))
+        is_included = bool(input("Is this number included? "))
+        if is_included:
+            total += num
+    print(f"The final total: {total}")
+
+# find_total_for_five_numbers()
 

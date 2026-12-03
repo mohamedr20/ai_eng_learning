@@ -44,8 +44,8 @@ first_name_list = list(first_name)
 print(first_name_list)
 
 ## Operators 
-print('3 is 2', 3 is 2)
-print('3 is not 2', 3 is not 2)
+print('3 is 2', 3 == 2)
+print('3 is not 2', 3 != 2)
 print('Hello is in Hello World', "Hello" in "Hello World")
 print('1 is in the list', 1 in [1,2,3,4])
 print('1 is not in the list', 1 not in [2,4,6,8])
@@ -321,6 +321,7 @@ def find_first_color():
     for color in hex_colors:
         print(f"The first color in function {color}")
         return
+
 find_first_color()
 
 for color in hex_colors:
@@ -328,8 +329,62 @@ for color in hex_colors:
         continue
     print(f"The color {color}")
 
+
+### Exceptions
+
+# Exceptions like anything else in Python are objects, 
+# For example, the ZeroDivisionError is a subclass of ArithmeticError
+# which is a subclass of Exception
+
+# It's best to catch more specific errors, for example if we know
+# we want to catch divide by zero errors then throw ZeroDivisionError
+# instead of the more general Exception class
+
+# Exceptions that are allowed to bubble up to the top level of the program
+# will cause the program to exit. 
+
+# We can use ctrl-c to exit a running program, which will throw a KeyboardInterrupt
+# or use sys.exit() which generates a SystemExit exception. 
+
+# Python has the concept of try/except for code that can potentially throw an
+# exception
+
+def catch_value_error_example():
+    try:
+        x = int(input("Enter a number here: "))
+        print(f"The valid number {x}")
+    except:
+        print("That number was invalid")
+
+# catch_value_error_example()
+
+# Best practice to catch more specific exceptions first 
+# and to not catch the general Exception class, especially 
+# the BaseException class
+
+def math_exception_example():
+    try:
+        3.14 / 0
+    except ArithmeticError:
+        print("We had a general math error: ")
+    except ZeroDivisionError:
+        print("We had a divide by zero error")
+
+# math_exception_example()
+
+# We can also create our own custom Exception classes
+
+class IncorrectValueError(Exception):
+    def __init__(self, value):
+        message = f"Got an incorrect value of {value}"
+        super().__init__(message)
+
+def raise_incorrect_value_exception():
+    my_val = 9999
+    if my_val > 100:
+        raise IncorrectValueError(my_val)
+    
+# raise_incorrect_value_exception()
+
 def get_greeting() -> str:
     return "Hello, World!"
-
-
-
